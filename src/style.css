@@ -1,0 +1,268 @@
+:root {
+  --text: #2b2b33;
+  --text-muted: #6b6375;
+  --bg: #ffffff;
+  --panel-bg: #f7f6f9;
+  --border: #e5e4e7;
+  --accent: #1f8a55;
+  --hellocycling: #ff6b3d;
+  --docomo: #1f6feb;
+  --warn-bg: #fff3cd;
+  --warn-border: #e6c164;
+
+  font: 15px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e5e4e7;
+    --text-muted: #9ca3af;
+    --bg: #16171d;
+    --panel-bg: #1f2028;
+    --border: #2e303a;
+    --accent: #4ade80;
+    --warn-bg: #3a3320;
+    --warn-border: #6b5c22;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+#header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#header h1 {
+  font-size: 18px;
+  margin: 0;
+}
+
+#search-row {
+  display: flex;
+  gap: 8px;
+}
+
+#search-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#search-row button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+#search-row button:hover {
+  border-color: var(--accent);
+}
+
+#route-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#route-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  min-width: 0;
+}
+
+#route-row button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+#route-row button:hover {
+  border-color: var(--accent);
+}
+
+#route-row .route-arrow {
+  color: var(--text-muted);
+}
+
+#route-result {
+  display: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  font-size: 13px;
+}
+
+#route-result.visible {
+  display: block;
+}
+
+#route-result .route-total {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+#route-result .route-leg {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 0;
+}
+
+#route-result .route-leg .leg-mode {
+  min-width: 3.5em;
+  color: var(--text-muted);
+}
+
+#route-result .route-leg .leg-time {
+  font-weight: 700;
+  min-width: 3.5em;
+}
+
+#route-result .route-error {
+  color: #b3261e;
+}
+
+#filters {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+#filters label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+#status-bar {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+#map {
+  flex: 1;
+  min-height: 0;
+}
+
+#luup-banner {
+  padding: 8px 16px;
+  background: var(--warn-bg);
+  border-top: 1px solid var(--warn-border);
+  font-size: 13px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#luup-banner a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.station-popup {
+  font-size: 13px;
+  min-width: 200px;
+}
+
+.station-popup h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.station-popup .service-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.station-popup .service-tag.hellocycling {
+  background: var(--hellocycling);
+}
+
+.station-popup .service-tag.docomo {
+  background: var(--docomo);
+}
+
+.station-popup .stats {
+  display: flex;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.station-popup .stats div {
+  text-align: center;
+}
+
+.station-popup .stats .num {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.station-popup .rent-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.marker-cluster-hello {
+  background-color: rgba(255, 107, 61, 0.5);
+}
+.marker-cluster-hello div {
+  background-color: rgba(255, 107, 61, 0.8);
+  color: #fff;
+}
+.marker-cluster-docomo {
+  background-color: rgba(31, 111, 235, 0.5);
+}
+.marker-cluster-docomo div {
+  background-color: rgba(31, 111, 235, 0.8);
+  color: #fff;
+}
